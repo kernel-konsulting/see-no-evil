@@ -75,20 +75,16 @@ repos:
         stages: [manual]
 
   # ---------------------------------------------------------------------------
-  # TypeScript / JavaScript — ESLint + Prettier
+  # TypeScript / JavaScript — Oxlint + Prettier
   # ---------------------------------------------------------------------------
-  - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: v10.15.0
+  - repo: local
     hooks:
-      - id: eslint
-        files: ^services/ui/src/
-        types_or: [javascript, jsx, ts, tsx]
-        additional_dependencies:
-          - eslint@10.15.0
-          - eslint-config-prettier@10.1.8
-          - "@typescript-eslint/parser@8.73.0"
-          - "@typescript-eslint/eslint-plugin@8.73.0"
-        args: [--fix]
+      - id: oxlint
+        name: Oxlint (services/ui)
+        entry: npm --prefix services/ui run lint
+        language: unsupported
+        pass_filenames: false
+        files: ^services/ui/src/.*\.(ts|tsx|js|jsx)$
 
   - repo: https://github.com/pre-commit/mirrors-prettier
     rev: v4.0.0-alpha.8

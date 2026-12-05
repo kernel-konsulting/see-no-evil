@@ -199,6 +199,12 @@ jobs:
       - name: Install deps
         working-directory: services/ui
         run: npm ci
+      - name: oxlint
+        working-directory: services/ui
+        run: npm run lint
+      - name: tsc
+        working-directory: services/ui
+        run: npx tsc --noEmit
       - name: vitest
         working-directory: services/ui
         run: npm test
