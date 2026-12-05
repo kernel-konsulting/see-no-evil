@@ -104,7 +104,7 @@ docker compose -f deploy/compose/docker-compose.yml config
 
 - **Python**: ruff enforced via `ruff.toml` at root. `pyproject.toml`-only (no `setup.py`).
 - **Go**: `gofmt` + golangci-lint. Module `github.com/kernel-konsulting/see-no-evil/services/proxy`.
-- **TypeScript**: strict mode, no `any`, Prettier + ESLint. React functional components only.
+- **TypeScript**: strict mode, no `any`, Prettier + Oxlint. React functional components only.
 - **gRPC stubs**: generated at build/CI time from `shared/proto/*.proto`. Never hand-edit `*_pb2*.py` or `*.pb.go`.
 - **Secrets**: env vars or Docker secrets only. Never committed.
 - **Egress policy**: classifier and proxy containers must have no internet egress. Only `updater`, `notifier`, and DNS containers may reach external hosts.

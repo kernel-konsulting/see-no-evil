@@ -124,7 +124,7 @@ docker compose --profile core --profile postgres up -d
 
 - **Python**: ruff enforced (see `ruff.toml` at root). All services use `pyproject.toml`; no `setup.py`.
 - **Go**: standard `gofmt` + golangci-lint. Module path `github.com/kernel-konsulting/see-no-evil/services/proxy`.
-- **TypeScript**: strict mode, no `any`, Prettier + ESLint.
+- **TypeScript**: strict mode, no `any`, Prettier + Oxlint.
 - **Imports**: no relative imports crossing service boundaries — services talk via gRPC or HTTP.
 - **Secrets**: never commit real credentials. Use env vars or Docker secrets.
 - **Security**: follow OWASP Top 10. Validate all inputs at service boundaries. Classifiers and proxy containers must have no internet egress.
