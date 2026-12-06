@@ -44,3 +44,11 @@ updates:
         update-types: [minor, patch]
     cooldown:
       default-days: 7
+    # The UI is on React 18 / Vite 6 / Tailwind 3. Dependabot's major bumps
+    # (react 19, @types/react 19, vite 8, tailwind 4, jsdom 31,
+    # react-router 7) cannot install or pass CI without a migration, and they
+    # left the repo with seven permanently-red PRs. Majors are handled on
+    # purpose instead.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
