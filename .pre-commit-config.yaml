@@ -98,7 +98,7 @@ repos:
   # Protocol Buffers — formatting
   # ---------------------------------------------------------------------------
   - repo: https://github.com/yoheimuta/protolint
-    rev: v0.59.1
+    rev: v0.60.0
     hooks:
       - id: protolint
         files: ^shared/proto/
